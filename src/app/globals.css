@@ -913,11 +913,15 @@ html, body {
     margin-bottom: 12px;
     line-height: 1.4;
   }
+  .hero-cta-group {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+  }
   .hero-cta-group .btn-primary {
     font-size: 14px;
-    padding: 12px 14px;
-    width: 100%;
-    justify-content: center;
+    padding: 12px 20px;
+    width: auto; /* Bouton naturel centré, plus collé aux bords */
     white-space: nowrap; /* Force 1 ligne ! */
   }
   .hero-visual-mobile {
