@@ -44,6 +44,11 @@ h1, h2, h3, h4, h5, h6,
 img { display: block; max-width: 100%; height: auto; }
 a { text-decoration: none; color: inherit; }
 
+html, body {
+  overflow-x: hidden;
+  width: 100%;
+}
+
 .container {
   max-width: var(--max-w);
   margin: 0 auto;
@@ -114,7 +119,7 @@ a { text-decoration: none; color: inherit; }
 .hero-full {
   display: grid;
   grid-template-columns: 58% 42%;
-  min-height: 100svh; /* Retour à 100svh complet selon la demande = Hero exclusive puis scroll */
+  min-height: calc(100svh - 80px); /* Laisse 80px pour le bouton scroll en dessous ! */
   width: 100%;
   background: var(--white);
   position: relative;
@@ -227,18 +232,24 @@ a { text-decoration: none; color: inherit; }
   z-index: 1;
 }
 
-/* Scroll Indicator */
+/* Scroll Indicator Section */
+.scroll-wrapper {
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--white);
+  border-bottom: 1px solid var(--blue-light);
+}
 .scroll-indicator {
-  position: absolute;
-  bottom: 24px;
-  left: 29%; /* Centered around the left column text width */
-  transform: translateX(-50%);
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 8px;
-  color: var(--gray-400);
-  z-index: 10;
+  color: var(--blue);
+  text-decoration: none;
+  transition: transform 0.2s, opacity 0.2s;
+  cursor: pointer;
 }
 .scroll-mouse {
   width: 20px; height: 32px;
@@ -883,28 +894,42 @@ a { text-decoration: none; color: inherit; }
     display: flex;
     flex-direction: column;
     padding-top: 68px; /* Nav offset */
+    min-height: calc(100svh - 64px); /* Pousse TrustBar sous l'écran ! */
   }
   .hidden-desktop { display: block !important; }
   .hidden-mobile { display: none !important; }
-  .scroll-indicator {
-    left: 50%;
-    bottom: 24px; 
-    transform: translateX(-50%);
-    background: transparent;
-    padding: 0;
-  }
   .hero-content {
-    padding: 32px 32px 64px 32px;
+    padding: 16px 16px 24px 16px;
     flex: 1;
     justify-content: center;
   }
   .hero-content h1 {
-    margin-bottom: 16px;
+    font-size: clamp(28px, 7vw, 36px);
+    margin-bottom: 6px;
+    line-height: 1.1;
   }
   .hero-sub {
-    margin-bottom: 24px;
-    font-size: 16px;
+    font-size: 14px;
+    margin-bottom: 12px;
+    line-height: 1.4;
   }
+  .hero-cta-group .btn-primary {
+    font-size: 14px;
+    padding: 12px 14px;
+    width: 100%;
+    justify-content: center;
+    white-space: nowrap; /* Force 1 ligne ! */
+  }
+  .hero-visual-mobile {
+    width: calc(100% + 32px); /* 16px left + 16px right overflow */
+    left: -16px;
+    height: clamp(150px, 22vh, 220px);
+    margin: 8px 0 12px 0;
+  }
+  .scroll-wrapper {
+    height: 64px;
+  }
+  /* On ne cible plus scroll-indicator avec des positions absolues, il est flex naturellement ! */
   .hero-visual {
     width: 100%;
     min-height: 45vh;

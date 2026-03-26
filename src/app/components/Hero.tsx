@@ -4,6 +4,7 @@ import { ArrowRight, ArrowDown } from 'lucide-react'
 
 export default function Hero() {
   return (
+    <>
     <section className="hero-full">
       <div className="hero-content">
         <h1>
@@ -48,13 +49,17 @@ export default function Hero() {
         {/* Effet blur pour fondre doucement l'image avec le blanc */}
         <div className="hero-blur"></div>
       </div>
+    </section>
 
+    {/* Section de scroll indépendante, visuellement entre Hero et TrustBar */}
+    <div className="scroll-wrapper">
       <Link href="#offres" className="scroll-indicator" aria-label="Découvrir la suite">
         <span style={{ fontSize: '11px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.12em' }}>Scrollez</span>
         <div className="scroll-circle">
           <ArrowDown size={18} aria-hidden="true" />
         </div>
       </Link>
-    </section>
+    </div>
+    </>
   )
 }
