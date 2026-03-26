@@ -31,12 +31,33 @@ export const metadata: Metadata = {
     'personal branding B2B',
   ],
   authors: [{ name: 'Xavier Degraux', url: 'https://xavierdegraux.be' }],
+  icons: {
+    icon: '/logo (2).png',
+    shortcut: '/logo (2).png',
+    apple: '/logo (2).png',
+  },
   openGraph: {
     title: 'Xavier Degraux — Expert LinkedIn Indépendant',
     description:
       'Formations, consultance et conférences LinkedIn pour transformer votre visibilité en résultats business réels.',
+    url: 'https://xavierdegraux.be',
+    siteName: 'Xavier Degraux',
+    images: [
+      {
+        url: '/logo (2).png',
+        width: 1200,
+        height: 630,
+        alt: 'Xavier Degraux Logo',
+      },
+    ],
     type: 'website',
     locale: 'fr_BE',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Xavier Degraux — Expert LinkedIn Indépendant',
+    description: 'Formations, consultance et conférences LinkedIn pour transformer votre visibilité en résultats business réels.',
+    images: ['/logo (2).png'],
   },
 }
 
